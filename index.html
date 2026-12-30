@@ -1,164 +1,159 @@
 <!doctype html>
-<!-- Mandala Chart harian. Lisensi MIT: bebas dipakai, diubah, dan disebarkan, dengan menyertakan catatan ini. Disediakan apa adanya, tanpa jaminan. -->
-<html lang="id">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Mandala Chart Harian</title>
-<meta name="claude:search" content="Mandala chart harian dengan satu tujuan, delapan pilar, dan 64 aksi. Centang aksi tiap hari dan lihat rekap mingguan. Juga dikenal sebagai Mandal-Art atau metode Ohtani.">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="icon-192.png">
+<!-- Mandala Chart. Lisensi MIT, lihat file LICENSE. -->
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mandala Chart</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png">
 <style>
-:root{color-scheme:light;--bg:#eef1f4;--card:#fff;--ink:#1b2a41;--soft:#5b6b82;--line:#c3ccd8;--ai:#264a7f;--on:#fff;--done:#d8e6f7;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#111a29;--card:#1a263a;--ink:#e8edf5;--soft:#9fb0c8;--line:#34455f;--ai:#8db4ee;--on:#10203a;--done:#27426a}}
-:root[data-theme=dark]{color-scheme:dark;--bg:#111a29;--card:#1a263a;--ink:#e8edf5;--soft:#9fb0c8;--line:#34455f;--ai:#8db4ee;--on:#10203a;--done:#27426a}
+:root{color-scheme:light dark;--bg:light-dark(#f4f5fb,#0f1020);--card:light-dark(#fff,#1b1d33);--ink:light-dark(#17182b,#eef0ff);--soft:light-dark(#646785,#a5a9c9);--ac:#6c5ce7}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,sans-serif}
-main{max-width:560px;margin:auto;padding:16px}
-h1{font:600 22px Georgia,serif;margin:0 0 12px}
-nav{display:flex;gap:6px;margin-bottom:14px}
-button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:7px 12px;cursor:pointer}
-button[aria-pressed=true]{background:var(--ai);color:var(--on);border-color:var(--ai)}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;background:var(--ai);border:3px solid var(--ai)}
-textarea{font:inherit;color:var(--ink);background:var(--card);border:0;width:100%;aspect-ratio:1;resize:none;text-align:center;padding:8px;min-width:0}
-textarea.mid{background:var(--done);font-weight:700}
-.tabs{display:flex;flex-wrap:wrap;gap:4px;margin:12px 0}
-h2{font-size:15px;margin:16px 0 4px}
-label{display:flex;gap:10px;padding:8px 10px;background:var(--card);border-bottom:1px solid var(--line)}
-label.ok{background:var(--done)}
-input{accent-color:var(--ai);width:18px;height:18px;flex:none}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,sans-serif;padding:env(safe-area-inset-top) 0 calc(84px + env(safe-area-inset-bottom))}
+main{max-width:520px;margin:auto;padding:18px}
+h1{font-size:26px;margin:0 0 4px;letter-spacing:-.5px}p{color:var(--soft);margin:4px 0 12px}
+button,input,textarea{font:inherit;color:inherit;border:0;border-radius:14px}
+button{background:var(--card);padding:10px 16px;cursor:pointer;font-weight:600}
+.pri{background:var(--ac);color:#fff}
+.field{display:block;width:100%;padding:13px;background:var(--card);margin-bottom:10px}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:center;gap:4px;padding:10px 8px calc(10px + env(safe-area-inset-bottom));background:var(--card)}
+nav button[aria-pressed=true]{background:var(--ac);color:#fff}
+.card{background:var(--card);border-radius:18px;padding:14px;margin:10px 0;border-left:6px solid var(--c,var(--ac))}
+label{display:flex;gap:12px;padding:9px 0;align-items:center}
+input[type=checkbox]{width:22px;height:22px;accent-color:var(--c);flex:none}
+.bar{height:8px;border-radius:9px;background:var(--bg);overflow:hidden}.bar i{display:block;height:100%;background:var(--c,var(--ac))}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+textarea{width:100%;aspect-ratio:1;resize:none;text-align:center;padding:8px;min-width:0;background:color-mix(in srgb,var(--c) 18%,var(--card))}
+.mid{background:color-mix(in srgb,var(--c) 45%,var(--card));font-weight:700}
+.chips{display:flex;gap:6px;overflow-x:auto;margin:12px 0}.chips button{white-space:nowrap;border-bottom:3px solid var(--c,var(--ac))}
 .row{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.bar{height:8px;background:var(--line);margin-bottom:10px}.bar i{display:block;height:100%;background:var(--ai)}
-.days{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;margin:12px 0}
-.days div{background:var(--card);border:1px solid var(--line);padding:6px 0}
-p{color:var(--soft)}
-#io{aspect-ratio:auto;height:90px;text-align:left;border:1px solid var(--line);margin:8px 0}
-textarea[style],h2[style]{box-shadow:inset 0 6px var(--c)}
-textarea.mid[style]{background:color-mix(in srgb,var(--c) 28%,var(--card))}
-h2[style]{padding-top:10px}
-.field{display:block;width:100%;font:inherit;padding:8px;margin-bottom:8px;color:var(--ink);background:var(--card);border:1px solid var(--line)}
-input[type=color]{width:48px;height:32px;vertical-align:middle}
-</style>
-</head>
-<body>
-<main>
-<h1>Mandala Chart</h1>
-<nav></nav>
-<div id="view"></div>
-</main>
+.wrap{min-height:62vh;border-radius:28px;padding:32px 24px;color:#fff;display:flex;flex-direction:column;justify-content:center;margin:12px 0;background:linear-gradient(150deg,var(--c),#17182b)}
+.big{font-size:64px;font-weight:800;line-height:1.05;overflow-wrap:anywhere}.wrap p{color:#fff}
+</style></head><body>
+<main id="view"><p>Memuat…</p></main><nav hidden></nav>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
-// Isi dua nilai ini dari Supabase. Pakai anon/publishable key, JANGAN service_role.
-const SUPABASE_URL='https://frdnlfadlepawcnhtchf.supabase.co',SUPABASE_KEY='sb_publishable_r34Xmf_H5QjpxtgCQRAikA_vqJAxrfy';
-const sb=SUPABASE_URL&&window.supabase?supabase.createClient(SUPABASE_URL,SUPABASE_KEY):null;
-let user=null,timer;
-const COLORS=['#d64545','#e07b24','#c2a012','#3f9a52','#1f9e96','#3577c8','#7a5cc7','#c74f8c'];
-const color=i=>S.c&&/^#[0-9a-f]{6}$/i.test(S.c[i])?S.c[i]:COLORS[i];
-const tint=i=>`style="--c:${color(i)}"`;
-const KEY='mandala-v1',$=s=>document.querySelector(s);
-const blank=()=>({goal:'',p:Array(8).fill(''),a:Array.from({length:8},()=>Array(8).fill('')),log:{}});
-let S=blank(),tab='Hari ini',sel=-1,day=0,week=0,msg='';
-try{S=JSON.parse(localStorage.getItem(KEY))||S}catch(e){}
-const save=()=>{S.t=Date.now();clearTimeout(timer);timer=setTimeout(sync,1200);store()};
-const store=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){msg='Gagal menyimpan. Salin cadangan di tab Cadangan.'}};
+const sb=supabase.createClient('https://frdnlfadlepawcnhtchf.supabase.co','sb_publishable_r34Xmf_H5QjpxtgCQRAikA_vqJAxrfy');
+const COLORS=['#e5484d','#f76b15','#d19900','#30a46c','#12a594','#0090ff','#8e4ec6','#d6409f'];
+const $=s=>document.querySelector(s),nums=[0,1,2,3,4,5,6,7];
+const blank=()=>({goal:'',p:Array(8).fill(''),a:nums.map(()=>Array(8).fill('')),c:[...COLORS]});
+let user=null,S=blank(),rev=null,checks=[],tab='Hari ini',sel=-1,month=0,slide=0,msg='',ready=false,queue=Promise.resolve(),pending=0;
 const esc=t=>String(t).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
-const date=off=>{const d=new Date();d.setDate(d.getDate()+off);return d};
-const key=d=>d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
-const fmt=d=>d.toLocaleDateString('id-ID',{weekday:'short',day:'numeric',month:'short'});
-const acts=i=>S.a[i].map((t,j)=>({t,id:i+'.'+j})).filter(x=>x.t.trim());
-const all=()=>S.p.flatMap((_,i)=>acts(i));
-const bar=(n,d,c)=>{const v=d?Math.round(n/d*100):0;return [v,`<div class="bar"><i style="width:${v}%${c?';background:'+c:''}"></i></div>`]};
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const ago=n=>{const d=new Date();d.setDate(d.getDate()-n);return d};
+const col=i=>/^#[0-9a-f]{6}$/i.test(S.c?.[i])?S.c[i]:COLORS[i];
+const name=i=>S.p[i]||'Pilar '+(i+1);
+const acts=i=>S.a[i].map((t,j)=>({t,id:i+'.'+j,i})).filter(x=>x.t.trim());
+const has=(day,id)=>checks.some(c=>c.day===day&&c.action===id);
+const pct=(n,d)=>d?Math.round(n/d*100):0;
+const bar=v=>`<div class="bar"><i style="width:${v}%"></i></div>`;
 
-function chart(){
-  const vals=sel<0?S.p:S.a[sel],mid=sel<0?S.goal:S.p[sel];
-  const cells=vals.map((v,i)=>`<textarea data-i="${i}" ${tint(sel<0?i:sel)} aria-label="Kotak ${i+1}" placeholder="${sel<0?'Pilar':'Aksi'} ${i+1}">${esc(v)}</textarea>`);
-  cells.splice(4,0,`<textarea class="mid" ${sel<0?'':tint(sel)} data-i="mid" aria-label="Pusat" placeholder="${sel<0?'Tujuan utama':'Nama pilar'}">${esc(mid)}</textarea>`);
-  return `${sel<0?'':`<label>Warna pilar <input type="color" data-color value="${color(sel)}"></label>`}<p>${sel<0?'Isi tujuan di tengah dan 8 pilar di sekelilingnya.':'Isi aksi kecil yang bisa dicentang tiap hari.'}</p><div class="grid">${cells.join('')}</div><div class="tabs">${['Tujuan',...S.p.map((n,i)=>n||'Pilar '+(i+1))].map((n,i)=>`<button data-sel="${i-1}" aria-pressed="${sel===i-1}">${esc(n)}</button>`).join('')}</div>`;
+async function load(){
+  if(!user||pending)return;
+  const uid=user.id;
+  const m=await sb.from('mandala').select('data,rev').eq('user_id',uid).maybeSingle();
+  let all=[],error=m.error;
+  for(let f=0;!error;f+=1000){
+    const r=await sb.from('mandala_checks').select('day,action').order('day').order('action').range(f,f+999);
+    error=r.error;if(error)break;all=all.concat(r.data);if(r.data.length<1000)break;
+  }
+  if(user?.id!==uid||pending)return;
+  if(error){msg='Gagal memuat. Periksa internet, lalu buka ulang.';return render()}
+  S={...blank(),...(m.data?.data||{})};rev=m.data?m.data.rev:null;checks=all;ready=true;
+  if(document.activeElement?.tagName!=='TEXTAREA')render();
+}
+function write(job){
+  pending++;
+  queue=queue.then(job).then(e=>{if(e)throw e;msg=''}).catch(()=>{msg='Perubahan terakhir GAGAL tersimpan. Cek internet, lalu ulangi.'}).then(()=>{pending--;if(msg){render();load()}});
+}
+const saveChart=()=>write(async()=>{
+  const data={goal:S.goal,p:S.p,a:S.a,c:S.c,t:Date.now()};
+  const r=rev===null?await sb.from('mandala').insert({user_id:user.id,data}).select('rev'):await sb.from('mandala').update({data,rev:rev+1}).eq('user_id',user.id).eq('rev',rev).select('rev');
+  if(r.error||!r.data.length)return r.error||new Error('bentrok');
+  rev=r.data[0].rev;
+});
+// Prioritas: pilar dengan penyelesaian 14 hari terendah jadi nomor 1
+function ranking(){
+  return nums.filter(i=>acts(i).length).map(i=>{
+    let n=0;for(let d=0;d<14;d++)n+=acts(i).filter(x=>has(iso(ago(d)),x.id)).length;
+    return {i,v:pct(n,acts(i).length*14)};
+  }).sort((a,b)=>a.v-b.v||a.i-b.i);
 }
 function today(){
-  const d=date(day),done=S.log[key(d)]||[],list=all(),[v,b]=bar(list.filter(x=>done.includes(x.id)).length,list.length);
-  const head=`<div class="row"><button data-day="-1">Sebelumnya</button><b>${fmt(d)}</b><button data-day="1" ${day>=0?'disabled':''}>Berikutnya</button></div>`;
-  if(!list.length)return head+'<p>Belum ada aksi. Buka tab Chart, pilih satu pilar, lalu isi aksinya.</p>';
-  return head+`<p>${v}% selesai</p>${b}`+S.p.map((n,i)=>acts(i).length?`<h2 ${tint(i)}>${esc(n||'Pilar '+(i+1))}</h2>`+acts(i).map(x=>`<label class="${done.includes(x.id)?'ok':''}"><input type="checkbox" style="accent-color:${color(+x.id[0])}" data-id="${x.id}" ${done.includes(x.id)?'checked':''}>${esc(x.t)}</label>`).join(''):'').join('');
+  const day=iso(new Date()),list=nums.flatMap(acts),done=list.filter(x=>has(day,x.id)).length,r=ranking();
+  return `<h1>${esc(S.goal||'Tujuan lu')}</h1><p>${done} dari ${list.length} aksi beres hari ini</p>${bar(pct(done,list.length))}`+(r.length?r.map(({i,v},n)=>`<div class="card" style="--c:${col(i)}"><div class="row"><b>#${n+1} ${esc(name(i))}</b><small>${v}% / 14 hari</small></div>${acts(i).map(x=>`<label><input type="checkbox" data-id="${x.id}" ${has(day,x.id)?'checked':''}>${esc(x.t)}</label>`).join('')}</div>`).join(''):'<div class="card">Mulai dari tab Chart: isi tujuan, pilar, dan aksinya.</div>');
 }
-function recap(){
-  const start=week*7-(new Date().getDay()+6)%7;
-  const days=[0,1,2,3,4,5,6].map(n=>date(start+n)),passed=days.filter((_,n)=>start+n<=0);
-  const count=list=>passed.reduce((s,d)=>s+list.filter(x=>(S.log[key(d)]||[]).includes(x.id)).length,0);
-  const total=all(),[v,b]=bar(count(total),total.length*passed.length);
-  let text=`Rekap ${fmt(days[0])} sampai ${fmt(days[6])}: ${v}%`,rows='';
-  S.p.forEach((n,i)=>{const l=acts(i);if(!l.length)return;const [pv,pb]=bar(count(l),l.length*passed.length,color(i));const name=n||'Pilar '+(i+1);rows+=`<div class="row"><span>${esc(name)}</span><b>${pv}%</b></div>${pb}`;text+=`\n${name}: ${pv}%`});
-  const rank=total.map(x=>({t:x.t,n:count([x])})).sort((a,b)=>b.n-a.n);
-  if(rank.length){const a=rank[0],z=rank[rank.length-1];const s=`Paling rajin: ${a.t} (${a.n}/${passed.length} hari)\nPerlu perhatian: ${z.t} (${z.n}/${passed.length} hari)`;text+='\n'+s;rows+=`<p>${esc(s).replace('&#10;','<br>').replace('\n','<br>')}</p>`}
-  return `<div class="row"><button data-week="-1">Minggu lalu</button><b>${fmt(days[0])} – ${fmt(days[6])}</b><button data-week="1" ${week>=0?'disabled':''}>Minggu depan</button></div><p>${v}% dari aksi sampai hari ini</p>${b}<div class="days">${days.map((d,n)=>`<div>${d.toLocaleDateString('id-ID',{weekday:'short'})}<br><b>${start+n>0?'-':total.filter(x=>(S.log[key(d)]||[]).includes(x.id)).length}</b></div>`).join('')}</div>${rows}<button data-copy>Salin rekap</button><textarea id="io" readonly>${esc(text)}</textarea>`;
+function chart(){
+  const v=sel<0?S.p:S.a[sel],c=i=>col(sel<0?i:sel);
+  const cells=v.map((t,i)=>`<textarea style="--c:${c(i)}" data-i="${i}" aria-label="Kotak ${i+1}" placeholder="${sel<0?'Pilar':'Aksi'} ${i+1}">${esc(t)}</textarea>`);
+  cells.splice(4,0,`<textarea class="mid" style="--c:${sel<0?'#6c5ce7':col(sel)}" data-i="mid" aria-label="Pusat" placeholder="${sel<0?'Tujuan':'Nama pilar'}">${esc(sel<0?S.goal:S.p[sel])}</textarea>`);
+  return `<h1>Chart</h1><div class="chips">${[-1,...nums].map(i=>`<button data-sel="${i}" style="--c:${i<0?'#6c5ce7':col(i)}" aria-pressed="${i===sel}">${i<0?'Utama':esc(name(i))}</button>`).join('')}</div><div class="grid">${cells.join('')}</div>${sel<0?'':`<label>Warna pilar <input type="color" data-color value="${col(sel)}"></label>`}`;
 }
-function backup(){
-  return `<p>Data tersimpan di browser ini saja. Salin teks di bawah untuk cadangan, atau tempel cadangan lama lalu pulihkan.</p><textarea id="io" aria-label="Data cadangan">${esc(JSON.stringify(S))}</textarea><button data-copy>Salin cadangan</button> <button data-restore>Pulihkan</button>`;
+function wrapped(){
+  const now=new Date(),first=new Date(now.getFullYear(),now.getMonth()+month,1),key=iso(first).slice(0,7);
+  const label=first.toLocaleDateString('id-ID',{month:'long',year:'numeric'});
+  const head=`<div class="row"><button data-month="-1" aria-label="Bulan sebelumnya">‹</button><b>${label}</b><button data-month="1" aria-label="Bulan berikutnya" ${month<0?'':'disabled'}>›</button></div>`;
+  const list=nums.flatMap(acts),ids=new Set(list.map(x=>x.id)),mine=checks.filter(c=>c.day.startsWith(key)&&ids.has(c.action));
+  if(!mine.length)return head+'<div class="card">Belum ada centang di bulan ini.</div>';
+  const days=[...new Set(mine.map(c=>c.day))].sort(),span=month<0?new Date(first.getFullYear(),first.getMonth()+1,0).getDate():now.getDate();
+  let best=0,run=0,prev=0;for(const d of days){const t=Date.parse(d);run=t-prev===864e5?run+1:1;prev=t;best=Math.max(best,run)}
+  const count=f=>mine.filter(c=>f(c.action)).length;
+  const pil=nums.filter(i=>acts(i).length).map(i=>({i,v:pct(count(a=>a[0]==i),acts(i).length*span)})).sort((a,b)=>b.v-a.v);
+  const top=list.map(x=>({...x,n:count(a=>a===x.id)})).sort((a,b)=>b.n-a.n)[0];
+  const score=pct(mine.length,list.length*span),grade=score>=85?'A':score>=70?'B':score>=55?'C':score>=40?'D':'E';
+  const s=[['#6c5ce7','Bulan ini lu nyentang',mine.length,'aksi dalam '+days.length+' hari aktif'],
+    ['#f76b15','Streak terpanjang',best,'hari berturut-turut'],
+    [col(pil[0].i),'Pilar juara',esc(name(pil[0].i)),pil[0].v+'% selesai'],
+    ['#d6409f','Aksi andalan',top.n+'×',esc(top.t)],
+    [col(pil.at(-1).i),'Fokus berikutnya',esc(name(pil.at(-1).i)),'baru '+pil.at(-1).v+'%, gas pelan-pelan'],
+    ['#0090ff','Rapor bulan ini',grade,score+'% dari semua aksi']];
+  const [c,a,b,d]=s[slide%s.length];
+  return head+`<div class="wrap" style="--c:${c}" aria-live="polite"><p>${a}</p><div class="big" ${String(b).length>6?'style="font-size:36px"':''}>${b}</div><p>${d}</p></div><div class="row"><span>${slide%s.length+1} / ${s.length}</span><button class="pri" data-next>Lanjut</button></div>`;
 }
-function account(){
-  if(!sb)return '<p>Login dan sinkronisasi belum aktif. Isi SUPABASE_URL dan SUPABASE_KEY di kode, lalu jalankan di hosting sendiri.</p>';
-  if(user)return `<p>Masuk sebagai ${esc(user.email)}</p><button data-sync>Sinkronkan sekarang</button> <button data-out>Keluar</button>`;
-  return '<input class="field" id="em" type="email" placeholder="Email" aria-label="Email"><input class="field" id="pw" type="password" placeholder="Password (min. 6 karakter)" aria-label="Password"><button data-auth="in">Masuk</button> <button data-auth="up">Daftar</button>';
-}
-async function sync(){
-  if(!user)return;
-  const uid=user.id;
-  const {data:row,error}=await sb.from('mandala').select('data').eq('user_id',uid).maybeSingle();
-  if(error){msg='Belum tersinkron. Data tetap tersimpan di perangkat ini.';return render()}
-  const other=S.owner&&S.owner!==uid;
-  if(row&&(S.owner!==uid||row.data.t>(S.t||0))){
-    if(!S.owner)try{localStorage.setItem(KEY+'-lama',JSON.stringify(S))}catch(e){}
-    S=row.data;S.owner=uid;store();return render();
-  }
-  if(other)S=blank();
-  S.owner=uid;store();
-  const res=await sb.from('mandala').upsert({user_id:uid,data:S});
-  if(res.error){msg='Gagal mengunggah. Akan dicoba lagi.';render()}
+const account=()=>`<h1>Akun</h1><p>${esc(user.email)}</p><p>Data tersimpan di cloud dan sama di semua perangkat yang masuk dengan akun ini.</p><button data-reload>Muat ulang data</button> <button data-out>Keluar</button>`;
+const login=()=>`<h1>Mandala Chart</h1><p>Masuk dulu biar progres lu ikut ke semua perangkat.</p><input class="field" id="em" type="email" placeholder="Email" aria-label="Email"><input class="field" id="pw" type="password" placeholder="Password (min. 6 karakter)" aria-label="Password"><button class="pri" data-auth="in">Masuk</button> <button data-auth="up">Daftar</button>`;
+function render(){
+  const tabs={'Hari ini':today,'Chart':chart,'Wrapped':wrapped,'Akun':account};
+  $('nav').hidden=!user||!ready;
+  $('nav').innerHTML=Object.keys(tabs).map(n=>`<button data-tab="${n}" aria-pressed="${n===tab}">${n}</button>`).join('');
+  $('#view').innerHTML=(msg?`<p role="status">${esc(msg)}</p>`:'')+(!user?login():ready?tabs[tab]():'<p>Memuat data…</p>');
 }
 async function auth(mode){
-  const c={email:$('#em').value,password:$('#pw').value};
-  c.options={emailRedirectTo:location.origin+location.pathname};
+  const c={email:$('#em').value,password:$('#pw').value,options:{emailRedirectTo:location.origin+location.pathname}};
   const {data,error}=mode==='up'?await sb.auth.signUp(c):await sb.auth.signInWithPassword(c);
-  msg=error?esc(error.message):data.session?'':'Cek email untuk konfirmasi, lalu masuk.';
-  render();
-}
-function render(){
-  const views={'Hari ini':today,'Chart':chart,'Rekap':recap,'Cadangan':backup,'Akun':account};
-  $('nav').innerHTML=Object.keys(views).map(n=>`<button data-tab="${n}" aria-pressed="${n===tab}">${n}</button>`).join('');
-  $('#view').innerHTML=(msg?`<p role="status">${msg}</p>`:'')+views[tab]();
-  msg='';
+  if(error||!data.session){msg=error?error.message:'Cek email untuk konfirmasi, lalu masuk.';render()}
 }
 addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;const d=b.dataset;
-  if(d.auth){auth(d.auth);return}
-  if('sync'in d){sync();return}
-  if('out'in d){sb.auth.signOut().then(()=>{S=blank();store();render()});return}
+  if(d.auth)return auth(d.auth);
+  if('out'in d)return queue.then(()=>sb.auth.signOut());
+  if('reload'in d)return load();
   if(d.tab)tab=d.tab;
-  else if(d.sel!==undefined)sel=+d.sel;
-  else if(d.day)day+=+d.day;
-  else if(d.week)week+=+d.week;
-  else if('copy'in d){const t=$('#io');t.select();navigator.clipboard?.writeText(t.value).then(()=>b.textContent='Tersalin').catch(()=>b.textContent='Salin manual teksnya');return}
-  else if('restore'in d){try{const x=JSON.parse($('#io').value);if(x.p.length!==8||x.a.length!==8||!x.log)throw 0;S=x;msg='Data dipulihkan.';save()}catch(err){msg='Teks cadangan tidak valid. Tempel seluruh isinya.'}}
+  if(d.sel)sel=+d.sel;
+  if(d.month){month+=+d.month;slide=0}
+  if('next'in d)slide++;
   render();
 });
 addEventListener('input',e=>{
   const i=e.target.dataset.i;if(i===undefined)return;const v=e.target.value;
   if(i==='mid'){if(sel<0)S.goal=v;else S.p[sel]=v}else if(sel<0)S.p[i]=v;else S.a[sel][i]=v;
-  save();
 });
 addEventListener('change',e=>{
-  if('color'in e.target.dataset){S.c=S.c||[...COLORS];S.c[sel]=e.target.value;save();render()}
-  const id=e.target.dataset.id;
-  if(id){const k=key(date(day)),s=new Set(S.log[k]);e.target.checked?s.add(id):s.delete(id);S.log[k]=[...s];save()}
-  if(id)render();
+  const t=e.target,id=t.dataset.id;
+  if(t.dataset.i!==undefined)saveChart();
+  if('color'in t.dataset){S.c[sel]=t.value;saveChart();render()}
+  if(id){
+    const day=iso(new Date()),on=t.checked,uid=user.id;
+    checks=checks.filter(c=>!(c.day===day&&c.action===id));if(on)checks.push({day,action:id});
+    write(async()=>(on?await sb.from('mandala_checks').upsert({user_id:uid,day,action:id},{ignoreDuplicates:true}):await sb.from('mandala_checks').delete().match({user_id:uid,day,action:id})).error);
+    render();
+  }
 });
-if(!all().length)tab='Chart';
-render();
-if(sb)sb.auth.onAuthStateChange((_,session)=>{const id=user&&user.id;user=session&&session.user;if((user&&user.id)!==id)setTimeout(()=>{sync();render()})});
-addEventListener('online',sync);
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()});
+sb.auth.onAuthStateChange((_,s)=>{
+  const next=s?.user||null;if(next?.id===user?.id&&user)return;
+  user=next;S=blank();checks=[];rev=null;ready=false;tab='Hari ini';msg='';
+  setTimeout(()=>{render();load()});
+});
+addEventListener('beforeunload',e=>{if(pending)e.preventDefault()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
+setInterval(()=>{if(!document.hidden&&document.activeElement?.tagName!=='TEXTAREA')load()},30000);
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
-</script>
-</body>
-</html>
-</html>
+</script></body></html>
